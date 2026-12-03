@@ -1,0 +1,14 @@
+# Verificação automática do Bitu: roda a cada push. O resultado aparece na aba Actions e o Bitu lê pela API pública do GitHub.
+name: verificar
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verificar:
+    name: testes e verificação básica
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --version
+      - run: node verificar-basico.mjs
+      - run: node --test
